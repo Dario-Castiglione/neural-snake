@@ -1,0 +1,60 @@
+{
+  "grid": 8,
+  "hz": 50,
+  "trainEvery": 3,
+  "autoSaveEvery": 1000,
+  "env": {
+    "distanceShaping": true,
+    "distanceCoeff": 0.03,
+    "seed": 12345,
+    "stallLimit": 90,
+    "stepPenalty": 0.005
+  },
+  "agent": {
+    "hidden1": 64,
+    "hidden2": 64,
+    "gamma": 0.99,
+    "lr": 0.0005,
+    "batchSize": 64,
+    "replaySize": 60000,
+    "minReplayBeforeTrain": 4000,
+    "startEps": 1.0,
+    "endEps": 0.02,
+    "epsDecaySteps": 30000,
+    "tau": 0.005,
+    "l2": 1e-6,
+    "rewardClip": 2,
+    "targetSyncEvery": 1000,
+    "seed": 20250810
+  },
+  "_docs": {
+    "grid": "Board size NxN (smaller reduces state size and memory)",
+    "hz": "Logical steps per second (controls game/loop speed)",
+    "trainEvery": "Training frequency: run 1 training batch every N environment steps",
+    "autoSaveEvery": "Auto-save model + agent snapshot every N steps",
+    "env": {
+      "distanceShaping": "If true, adds a shaping reward based on change in Manhattan distance to food",
+      "distanceCoeff": "Scale for distance shaping: positive when getting closer, negative when moving away",
+      "seed": "Environment RNG seed (food spawn) for reproducible runs",
+      "stallLimit": "Max steps without eating before declaring a stall and ending the episode",
+      "stepPenalty": "Small per-step penalty to discourage wandering"
+    },
+    "agent": {
+      "hidden1": "Units in the 1st dense layer of the Q-network",
+      "hidden2": "Units in the 2nd dense layer of the Q-network",
+      "gamma": "Discount factor for future returns (0<gamma<1)",
+      "lr": "Initial learning rate for the Adam optimizer",
+      "batchSize": "Batch size per training step",
+      "replaySize": "Replay buffer capacity (stored transitions)",
+      "minReplayBeforeTrain": "Minimum transitions required before training starts",
+      "startEps": "Initial epsilon (exploration probability)",
+      "endEps": "Final epsilon after decay",
+      "epsDecaySteps": "Steps over which epsilon decays linearly from startEps to endEps",
+      "tau": "Soft update factor for the target network per training step (0 = hard sync only)",
+      "l2": "L2 regularization strength (0 disables)",
+      "rewardClip": "If >0, clip rewards to [-val, val] for stability",
+      "targetSyncEvery": "Hard sync period: copy online weights to target every N steps",
+      "seed": "Agent RNG seed (epsilon, sampling)"
+    }
+  }
+}

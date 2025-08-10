@@ -1,0 +1,58 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Neural Snake Config",
+  "type": "object",
+  "required": ["grid", "hz", "trainEvery", "autoSaveEvery", "agent"],
+  "properties": {
+    "grid": { "type": "integer", "minimum": 3 },
+    "hz": { "type": "integer", "minimum": 1, "maximum": 200 },
+    "trainEvery": { "type": "integer", "minimum": 1 },
+    "autoSaveEvery": { "type": "integer", "minimum": 1 },
+    "env": {
+      "type": "object",
+      "properties": {
+        "distanceShaping": { "type": "boolean" },
+        "distanceCoeff": { "type": "number" },
+        "seed": { "type": "integer", "minimum": 0 },
+        "stallLimit": { "type": "integer", "minimum": 1 },
+        "stepPenalty": { "type": "number", "minimum": 0 }
+      }
+    },
+    "agent": {
+      "type": "object",
+      "required": [
+        "hidden1",
+        "hidden2",
+        "gamma",
+        "lr",
+        "batchSize",
+        "replaySize",
+        "minReplayBeforeTrain",
+        "startEps",
+        "endEps",
+        "epsDecaySteps",
+        "tau",
+        "l2",
+        "rewardClip",
+        "targetSyncEvery"
+      ],
+      "properties": {
+        "hidden1": { "type": "integer", "minimum": 1 },
+        "hidden2": { "type": "integer", "minimum": 1 },
+        "gamma": { "type": "number", "minimum": 0, "maximum": 0.99999 },
+        "lr": { "type": "number", "exclusiveMinimum": 0 },
+        "batchSize": { "type": "integer", "minimum": 1 },
+        "replaySize": { "type": "integer", "minimum": 1 },
+        "minReplayBeforeTrain": { "type": "integer", "minimum": 0 },
+        "startEps": { "type": "number", "minimum": 0, "maximum": 1 },
+        "endEps": { "type": "number", "minimum": 0, "maximum": 1 },
+        "epsDecaySteps": { "type": "integer", "minimum": 1 },
+        "tau": { "type": "number", "minimum": 0, "maximum": 1 },
+        "l2": { "type": "number", "minimum": 0 },
+        "rewardClip": { "type": "number", "minimum": 0 },
+        "targetSyncEvery": { "type": "integer", "minimum": 1 },
+        "seed": { "type": "integer", "minimum": 0 }
+      }
+    }
+  }
+}
